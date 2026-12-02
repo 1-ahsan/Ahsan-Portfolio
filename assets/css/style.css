@@ -90,3 +90,12 @@ body{font-size:17px;line-height:1.75}
  .contact-copy{font-size:14px}
  .contact-socials{font-size:12px}
 }
+
+
+/* Profile portrait: supports a transparent PNG with the existing JPG as fallback */
+.hero-visual{isolation:isolate}
+.hero-visual::before{content:"";position:absolute;z-index:0;inset:8% 4% 0 10%;border-radius:48% 48% 4px 4px;background:linear-gradient(145deg,#e8eef2 0%,#dce5eb 100%)}
+.hero-visual>.profile-picture{position:absolute;inset:0;z-index:1;display:block}
+.hero-visual>.profile-picture img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;border:0;border-radius:0;background:transparent;filter:drop-shadow(0 12px 14px rgba(32,42,51,.13))}
+.hero-visual>.photo-caption{z-index:2}
+@media(max-width:620px){.hero-visual::before{inset:8% 4% 0 10%}}

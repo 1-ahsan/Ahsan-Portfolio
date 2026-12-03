@@ -116,3 +116,28 @@ body{font-size:17px;line-height:1.75}
  .hero-visual{align-self:center;width:min(88%,360px);height:440px;margin:0 auto 8px}
  .photo-caption{right:-10px;bottom:18px}
 }
+
+
+/* Project screenshots: consistent, responsive frames for every project card */
+.project-visual{
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 10;
+  min-height:0;
+  overflow:hidden;
+}
+.project-featured .project-visual{min-height:0}
+.project-visual img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+@media(max-width:620px){
+  .project-visual,
+  .project-featured .project-visual{
+    aspect-ratio:16 / 10;
+    min-height:0;
+  }
+}
